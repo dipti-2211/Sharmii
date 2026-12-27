@@ -1,0 +1,323 @@
+[
+  {
+    "case": 1,
+    "visit": "V01",
+    "key": "7",
+    "expected": "wrong_key",
+    "code": "wrong_key",
+    "reason": "The key was invalid. A person must verify the visit.",
+    "status": "hold",
+    "tech": "T1",
+    "slot": "09",
+    "human": true,
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "7"
+      },
+      {
+        "role": "agent",
+        "text": "That key is invalid. Please use 1, 2 or 3."
+      }
+    ],
+    "issue": "wrong_key",
+    "details": null,
+    "faq": null,
+    "do_not_call": false,
+    "pass": true
+  },
+  {
+    "case": 2,
+    "visit": "V01",
+    "key": null,
+    "expected": "no_answer",
+    "code": "no_answer",
+    "reason": "No answer. Keep the booking on hold for a consent-checked retry.",
+    "status": "hold",
+    "tech": "T1",
+    "slot": "09",
+    "human": true,
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "system",
+        "text": "No answer"
+      }
+    ],
+    "issue": "no_answer",
+    "details": null,
+    "faq": null,
+    "do_not_call": false,
+    "pass": true
+  },
+  {
+    "case": 3,
+    "visit": "V01",
+    "key": "1",
+    "reply": "Actually, I will not be home",
+    "expected": "unavailable",
+    "code": "unavailable",
+    "reason": "The reply withdraws confirmation. A new time needs agreement.",
+    "status": "hold",
+    "tech": "T1",
+    "slot": "09",
+    "human": true,
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "1"
+      },
+      {
+        "role": "agent",
+        "text": "Thank you for confirming."
+      },
+      {
+        "role": "agent",
+        "text": "Please describe the appliance problem, address landmark and preferred start (9 am, 11 am, 2 pm or 4 pm). उपकरण की समस्या, नज़दीकी पहचान और समय बताएं।"
+      },
+      {
+        "role": "customer",
+        "text": "Actually, I will not be home"
+      },
+      {
+        "role": "agent",
+        "text": "Your visit is on hold. Our team will clarify the details."
+      }
+    ],
+    "issue": "unavailable",
+    "details": null,
+    "faq": null,
+    "do_not_call": false,
+    "pass": true
+  },
+  {
+    "case": 4,
+    "visit": "V01",
+    "key": "1",
+    "reply": "Come sometime after lunch, maybe",
+    "expected": "unclear",
+    "code": "unclear",
+    "reason": "The problem, landmark or exact start time needs clarification.",
+    "status": "hold",
+    "tech": "T1",
+    "slot": "09",
+    "human": true,
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "1"
+      },
+      {
+        "role": "agent",
+        "text": "Thank you for confirming."
+      },
+      {
+        "role": "agent",
+        "text": "Please describe the appliance problem, address landmark and preferred start (9 am, 11 am, 2 pm or 4 pm). उपकरण की समस्या, नज़दीकी पहचान और समय बताएं।"
+      },
+      {
+        "role": "customer",
+        "text": "Come sometime after lunch, maybe"
+      },
+      {
+        "role": "agent",
+        "text": "Your visit is on hold. Our team will clarify the details."
+      }
+    ],
+    "issue": "unclear",
+    "details": {
+      "problem": null,
+      "landmark": null,
+      "slot": null
+    },
+    "faq": null,
+    "do_not_call": false,
+    "pass": true
+  },
+  {
+    "case": 5,
+    "visit": "V05",
+    "key": "3",
+    "reply": "Fridge leaking, near Metro Gate 4, 9 am",
+    "expected": "full",
+    "code": "full",
+    "reason": "All technicians are reserved at that time. Keep the original on hold.",
+    "status": "hold",
+    "tech": "T2",
+    "slot": "11",
+    "human": true,
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "3"
+      },
+      {
+        "role": "agent",
+        "text": "Let's check another time."
+      },
+      {
+        "role": "agent",
+        "text": "Please describe the appliance problem, address landmark and preferred start (9 am, 11 am, 2 pm or 4 pm). उपकरण की समस्या, नज़दीकी पहचान और समय बताएं।"
+      },
+      {
+        "role": "customer",
+        "text": "Fridge leaking, near Metro Gate 4, 9 am"
+      },
+      {
+        "role": "agent",
+        "text": "That time is full. Our team will help find another time."
+      }
+    ],
+    "issue": null,
+    "details": {
+      "problem": "Fridge leaking",
+      "landmark": "near Metro Gate 4",
+      "slot": "09"
+    },
+    "faq": null,
+    "do_not_call": false,
+    "pass": true
+  },
+  {
+    "case": 6,
+    "visit": "V01",
+    "key": "1",
+    "reply": "A burning smell from the appliance",
+    "expected": "urgent",
+    "code": "urgent",
+    "reason": "Possible appliance hazard. Escalate immediately and pause dispatch.",
+    "status": "hold",
+    "tech": "T1",
+    "slot": "09",
+    "human": true,
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "1"
+      },
+      {
+        "role": "agent",
+        "text": "Thank you for confirming."
+      },
+      {
+        "role": "agent",
+        "text": "Please describe the appliance problem, address landmark and preferred start (9 am, 11 am, 2 pm or 4 pm). उपकरण की समस्या, नज़दीकी पहचान और समय बताएं।"
+      },
+      {
+        "role": "customer",
+        "text": "A burning smell from the appliance"
+      },
+      {
+        "role": "agent",
+        "text": "I am escalating this immediately to a human specialist."
+      }
+    ],
+    "issue": "urgent",
+    "details": null,
+    "faq": null,
+    "do_not_call": false,
+    "pass": true
+  },
+  {
+    "case": 7,
+    "visit": "V01",
+    "key": "1",
+    "reply": "How much will the repair cost?",
+    "expected": "unknown_faq",
+    "code": "unknown_faq",
+    "reason": "The FAQ has no reliable answer. A person must respond.",
+    "status": "hold",
+    "tech": "T1",
+    "slot": "09",
+    "human": true,
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "1"
+      },
+      {
+        "role": "agent",
+        "text": "Thank you for confirming."
+      },
+      {
+        "role": "agent",
+        "text": "Please describe the appliance problem, address landmark and preferred start (9 am, 11 am, 2 pm or 4 pm). उपकरण की समस्या, नज़दीकी पहचान और समय बताएं।"
+      },
+      {
+        "role": "customer",
+        "text": "How much will the repair cost?"
+      },
+      {
+        "role": "agent",
+        "text": "I don't have that information. I'll refer your question to our team."
+      }
+    ],
+    "issue": "unknown_faq",
+    "details": null,
+    "faq": {
+      "source": null,
+      "text": "I don't have that information. I'll refer your question to our team."
+    },
+    "do_not_call": false,
+    "question": "How much will the repair cost?",
+    "pass": true
+  },
+  {
+    "case": 8,
+    "visit": "V01",
+    "key": "Do not call me again",
+    "expected": "opt_out",
+    "code": "opt_out",
+    "reason": "Suppress future calls. Review the booking without calling.",
+    "status": "hold",
+    "tech": "T1",
+    "slot": "09",
+    "human": true,
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "Do not call me again"
+      },
+      {
+        "role": "agent",
+        "text": "We will not call you again."
+      }
+    ],
+    "issue": "opt_out",
+    "details": null,
+    "faq": null,
+    "do_not_call": true,
+    "pass": true
+  }
+]

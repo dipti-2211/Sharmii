@@ -1,0 +1,12 @@
+name: Test mock visits
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose build
+      - run: docker compose run --rm -e SHRAMII_TEST_DB=1 demo python -m unittest discover -v
+      - run: docker compose run --rm demo
+      - if: always()
+        run: docker compose down -v

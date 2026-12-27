@@ -1,0 +1,5 @@
+langgraph==1.2.14
+langchain-core==1.6.9
+langchain-ollama==1.1.0
+langsmith==0.14.7
+pydantic==2.14.1

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "V06",
+    "priority": "urgent",
+    "reason": "Possible appliance hazard. Escalate immediately and pause dispatch.",
+    "contact": "review"
+  },
+  {
+    "id": "V08",
+    "priority": "normal",
+    "reason": "Suppress future calls. Review the booking without calling.",
+    "contact": "no calls"
+  },
+  {
+    "id": "V09",
+    "priority": "normal",
+    "reason": "No answer. Keep the booking on hold for a consent-checked retry.",
+    "contact": "review"
+  },
+  {
+    "id": "V05",
+    "priority": "normal",
+    "reason": "All technicians are reserved at that time. Keep the original on hold.",
+    "contact": "review"
+  }
+]

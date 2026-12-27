@@ -1,0 +1,51 @@
+[
+  {
+    "technician": "Amit",
+    "start_time": "09:00",
+    "visit": "V01",
+    "customer": "Neha",
+    "reason": "The customer confirmed the original time and supplied all details."
+  },
+  {
+    "technician": "Amit",
+    "start_time": "11:00",
+    "visit": "W02",
+    "customer": "Om",
+    "reason": "First eligible standby customer for this released time."
+  },
+  {
+    "technician": "Amit",
+    "start_time": "14:00",
+    "visit": "V07",
+    "customer": "Sara",
+    "reason": "The requested time is available. Release the previous slot."
+  },
+  {
+    "technician": "Amit",
+    "start_time": "16:00",
+    "visit": "W01",
+    "customer": "Tara",
+    "reason": "First eligible standby customer for this released time."
+  },
+  {
+    "technician": "Kabir",
+    "start_time": "09:00",
+    "visit": "V03",
+    "customer": "Isha",
+    "reason": "The customer confirmed the original time and supplied all details."
+  },
+  {
+    "technician": "Meera",
+    "start_time": "09:00",
+    "visit": "V02",
+    "customer": "Arun",
+    "reason": "The customer confirmed the original time and supplied all details."
+  },
+  {
+    "technician": "Meera",
+    "start_time": "16:00",
+    "visit": "V10",
+    "customer": "Kiran",
+    "reason": "The customer confirmed the original time and supplied all details."
+  }
+]

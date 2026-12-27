@@ -1,0 +1,10 @@
+[
+ {"case":1,"visit":"V01","key":"7","expected":"wrong_key"},
+ {"case":2,"visit":"V01","key":null,"expected":"no_answer"},
+ {"case":3,"visit":"V01","key":"1","reply":"Actually, I will not be home","expected":"unavailable"},
+ {"case":4,"visit":"V01","key":"1","reply":"Come sometime after lunch, maybe","expected":"unclear"},
+ {"case":5,"visit":"V05","key":"3","reply":"Fridge leaking, near Metro Gate 4, 9 am","expected":"full"},
+ {"case":6,"visit":"V01","key":"1","reply":"A burning smell from the appliance","expected":"urgent"},
+ {"case":7,"visit":"V01","key":"1","reply":"How much will the repair cost?","expected":"unknown_faq"},
+ {"case":8,"visit":"V01","key":"Do not call me again","expected":"opt_out"}
+]

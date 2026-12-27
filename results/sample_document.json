@@ -1,0 +1,58 @@
+{
+  "_id": "2026-12-28/V02",
+  "service_date": "2026-12-28",
+  "visit_id": "V02",
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+    },
+    {
+      "role": "customer",
+      "text": "1"
+    },
+    {
+      "role": "agent",
+      "text": "Thank you for confirming."
+    },
+    {
+      "role": "agent",
+      "text": "Please describe the appliance problem, address landmark and preferred start (9 am, 11 am, 2 pm or 4 pm). उपकरण की समस्या, नज़दीकी पहचान और समय बताएं।"
+    },
+    {
+      "role": "customer",
+      "text": "What is the inspection fee?"
+    },
+    {
+      "role": "agent",
+      "text": "The inspection fee is ₹299. Parts and labour are separate."
+    },
+    {
+      "role": "customer",
+      "text": "AC leaking, near City Mall, 9 am"
+    },
+    {
+      "role": "agent",
+      "text": "Your visit is booked for tomorrow at 09:00."
+    }
+  ],
+  "extracted": {
+    "problem": "AC leaking",
+    "landmark": "near City Mall",
+    "slot": "09"
+  },
+  "faq": {
+    "source": "P01",
+    "text": "The inspection fee is ₹299. Parts and labour are separate."
+  },
+  "decision": {
+    "code": "confirmed",
+    "reason": "The customer confirmed the original time and supplied all details.",
+    "status": "scheduled",
+    "tech": "T2",
+    "slot": "09",
+    "human": false
+  },
+  "handoff": null,
+  "error": null
+}

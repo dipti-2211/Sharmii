@@ -1,0 +1,26 @@
+test_double_book_rejected_even_on_hold (tests.test_repair.BookingTests.test_double_book_rejected_even_on_hold) ... ok
+test_duplicate_input (tests.test_repair.BookingTests.test_duplicate_input) ... ok
+test_duplicate_plan (tests.test_repair.BookingTests.test_duplicate_plan) ... ok
+test_move_uses_later_cancellation (tests.test_repair.BookingTests.test_move_uses_later_cancellation) ... ok
+test_replay_after_mongo_outage (tests.test_repair.BookingTests.test_replay_after_mongo_outage) ... ok
+test_route_and_capacity (tests.test_repair.BookingTests.test_route_and_capacity) ... ok
+test_brief (tests.test_repair.CallTests.test_brief) ... ok
+test_faq (tests.test_repair.CallTests.test_faq) ... ok
+test_hindi (tests.test_repair.CallTests.test_hindi) ... ok
+test_model_guards (tests.test_repair.CallTests.test_model_guards) ... ok
+test_no_silent_change (tests.test_repair.CallTests.test_no_silent_change) ... ok
+test_opt_out_and_hazard_together (tests.test_repair.CallTests.test_opt_out_and_hazard_together) ... ok
+test_samples (tests.test_repair.CallTests.test_samples) ... ok
+test_trace_status (tests.test_repair.CallTests.test_trace_status) ... ok
+test_postgres_and_mongo (tests.test_repair.ServiceTests.test_postgres_and_mongo) ... skipped 'Requires isolated Compose databases'
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.259s
+
+OK (skipped=1)
+success 01a2b86a-77cb-7692-9cbe-aa77bdb32a9b
+offline-test
+failure 01a2b86a-77eb-7d30-8bf2-64fa93a27f57
+offline-test
+success 01a2b86a-77fa-7fa1-aee9-8c56ffe822ce
+failure 01a2b86a-780a-7681-ae06-47f1540ae2f0

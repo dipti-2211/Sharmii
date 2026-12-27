@@ -1,0 +1,10 @@
+{"input":"Fridge leaking, near the bridge, 9 am","output":{"problem":"Fridge leaking","landmark":"near the bridge","slot":"09"}}
+{"input":"AC not cooling opposite West Market at 11 am","output":{"problem":"AC not cooling","landmark":"opposite West Market","slot":"11"}}
+{"input":"Dryer is noisy, next to Central Library, 2 pm","output":{"problem":"Dryer is noisy","landmark":"next to Central Library","slot":"14"}}
+{"input":"Oven not heating, behind the bank, 4 pm","output":{"problem":"Oven not heating","landmark":"behind the bank","slot":"16"}}
+{"input":"Come sometime after lunch, maybe","output":{"problem":null,"landmark":null,"slot":null}}
+{"input":"फ्रिज ठंडा नहीं कर रहा है, मंदिर के पास, सुबह 9 बजे","output":{"problem":"फ्रिज ठंडा नहीं कर रहा है","landmark":"मंदिर के पास","slot":"09"}}
+{"input":"एसी से पानी टपकता है, बैंक के सामने, दोपहर २ बजे","output":{"problem":"एसी से पानी टपकता है","landmark":"बैंक के सामने","slot":"14"}}
+{"input":"मशीन में आवाज आ रही है, स्कूल के पास, शाम 4 बजे","output":{"problem":"मशीन में आवाज आ रही है","landmark":"स्कूल के पास","slot":"16"}}
+{"input":"पंखा नहीं चल रहा, डाकघर के पीछे, सुबह ११ बजे","output":{"problem":"पंखा नहीं चल रहा","landmark":"डाकघर के पीछे","slot":"11"}}
+{"input":"गीजर खराब है, पार्क के पास","output":{"problem":"गीजर खराब है","landmark":"पार्क के पास","slot":null}}

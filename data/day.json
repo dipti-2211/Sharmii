@@ -1,0 +1,21 @@
+{
+  "technicians": {"T1": "Amit", "T2": "Meera", "T3": "Kabir"},
+  "visits": [
+    {"id":"V01","name":"Neha","tech":"T1","slot":"09","key":"1","reply":"फ्रिज ठंडा नहीं कर रहा है, मंदिर के पास, सुबह 9 बजे"},
+    {"id":"V02","name":"Arun","tech":"T2","slot":"09","key":"1","question":"What is the inspection fee?","reply":"AC leaking, near City Mall, 9 am"},
+    {"id":"V03","name":"Isha","tech":"T3","slot":"09","key":"1","reply":"Washing machine is noisy, opposite Lake School, 9 am"},
+    {"id":"V04","name":"Dev","tech":"T1","slot":"11","key":"2"},
+    {"id":"V05","name":"Nina","tech":"T2","slot":"11","key":"3","reply":"Fridge leaking, near Metro Gate 4, 9 am"},
+    {"id":"V06","name":"Ravi","tech":"T3","slot":"11","key":"1","reply":"Burning smell from my oven, near the park, 11 am"},
+    {"id":"V07","name":"Sara","tech":"T1","slot":"16","key":"3","reply":"Dryer is noisy, next to Central Library, 2 pm"},
+    {"id":"V08","name":"Ria","tech":"T2","slot":"14","key":"Do not call me again"},
+    {"id":"V09","name":"Sahil","tech":"T3","slot":"14","key":null},
+    {"id":"V10","name":"Kiran","tech":"T2","slot":"16","key":"1","reply":"Oven not heating, beside Rose Apartments, 4 pm"}
+  ],
+  "waiting": [
+    {"id":"W01","name":"Tara","slot":"16","problem":"Washer leaking","landmark":"Pine Court"},
+    {"id":"W02","name":"Om","slot":"11","problem":"AC not cooling","landmark":"Bus depot"},
+    {"id":"W03","name":"Anu","slot":"09","problem":"Fridge noisy","landmark":"Hill Road"},
+    {"id":"W04","name":"Nikhil","slot":"11","problem":"Oven won't start","landmark":"Town Hall"}
+  ]
+}

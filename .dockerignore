@@ -1,0 +1,7 @@
+*
+!requirements*.txt
+!repair/
+!tests/
+!data/
+!db/
+**/__pycache__/

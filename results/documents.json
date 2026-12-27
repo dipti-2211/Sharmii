@@ -1,0 +1,535 @@
+[
+  {
+    "_id": "2026-12-28/V01",
+    "service_date": "2026-12-28",
+    "visit_id": "V01",
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "1"
+      },
+      {
+        "role": "agent",
+        "text": "Thank you for confirming."
+      },
+      {
+        "role": "agent",
+        "text": "Please describe the appliance problem, address landmark and preferred start (9 am, 11 am, 2 pm or 4 pm). उपकरण की समस्या, नज़दीकी पहचान और समय बताएं।"
+      },
+      {
+        "role": "customer",
+        "text": "फ्रिज ठंडा नहीं कर रहा है, मंदिर के पास, सुबह 9 बजे"
+      },
+      {
+        "role": "agent",
+        "text": "कल 09:00 बजे आपकी विज़िट तय है।"
+      }
+    ],
+    "extracted": {
+      "problem": "फ्रिज ठंडा नहीं कर रहा है",
+      "landmark": "मंदिर के पास",
+      "slot": "09"
+    },
+    "faq": null,
+    "decision": {
+      "code": "confirmed",
+      "reason": "The customer confirmed the original time and supplied all details.",
+      "status": "scheduled",
+      "tech": "T1",
+      "slot": "09",
+      "human": false
+    },
+    "handoff": null,
+    "error": null
+  },
+  {
+    "_id": "2026-12-28/V02",
+    "service_date": "2026-12-28",
+    "visit_id": "V02",
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "1"
+      },
+      {
+        "role": "agent",
+        "text": "Thank you for confirming."
+      },
+      {
+        "role": "agent",
+        "text": "Please describe the appliance problem, address landmark and preferred start (9 am, 11 am, 2 pm or 4 pm). उपकरण की समस्या, नज़दीकी पहचान और समय बताएं।"
+      },
+      {
+        "role": "customer",
+        "text": "What is the inspection fee?"
+      },
+      {
+        "role": "agent",
+        "text": "The inspection fee is ₹299. Parts and labour are separate."
+      },
+      {
+        "role": "customer",
+        "text": "AC leaking, near City Mall, 9 am"
+      },
+      {
+        "role": "agent",
+        "text": "Your visit is booked for tomorrow at 09:00."
+      }
+    ],
+    "extracted": {
+      "problem": "AC leaking",
+      "landmark": "near City Mall",
+      "slot": "09"
+    },
+    "faq": {
+      "source": "P01",
+      "text": "The inspection fee is ₹299. Parts and labour are separate."
+    },
+    "decision": {
+      "code": "confirmed",
+      "reason": "The customer confirmed the original time and supplied all details.",
+      "status": "scheduled",
+      "tech": "T2",
+      "slot": "09",
+      "human": false
+    },
+    "handoff": null,
+    "error": null
+  },
+  {
+    "_id": "2026-12-28/V03",
+    "service_date": "2026-12-28",
+    "visit_id": "V03",
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "1"
+      },
+      {
+        "role": "agent",
+        "text": "Thank you for confirming."
+      },
+      {
+        "role": "agent",
+        "text": "Please describe the appliance problem, address landmark and preferred start (9 am, 11 am, 2 pm or 4 pm). उपकरण की समस्या, नज़दीकी पहचान और समय बताएं।"
+      },
+      {
+        "role": "customer",
+        "text": "Washing machine is noisy, opposite Lake School, 9 am"
+      },
+      {
+        "role": "agent",
+        "text": "Your visit is booked for tomorrow at 09:00."
+      }
+    ],
+    "extracted": {
+      "problem": "Washing machine is noisy",
+      "landmark": "opposite Lake School",
+      "slot": "09"
+    },
+    "faq": null,
+    "decision": {
+      "code": "confirmed",
+      "reason": "The customer confirmed the original time and supplied all details.",
+      "status": "scheduled",
+      "tech": "T3",
+      "slot": "09",
+      "human": false
+    },
+    "handoff": null,
+    "error": null
+  },
+  {
+    "_id": "2026-12-28/V04",
+    "service_date": "2026-12-28",
+    "visit_id": "V04",
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "2"
+      },
+      {
+        "role": "agent",
+        "text": "Your visit is cancelled."
+      }
+    ],
+    "extracted": null,
+    "faq": null,
+    "decision": {
+      "code": "cancelled",
+      "reason": "The customer cancelled. Release the original slot.",
+      "status": "cancelled",
+      "tech": null,
+      "slot": null,
+      "human": false
+    },
+    "handoff": null,
+    "error": null
+  },
+  {
+    "_id": "2026-12-28/V06",
+    "service_date": "2026-12-28",
+    "visit_id": "V06",
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "1"
+      },
+      {
+        "role": "agent",
+        "text": "Thank you for confirming."
+      },
+      {
+        "role": "agent",
+        "text": "Please describe the appliance problem, address landmark and preferred start (9 am, 11 am, 2 pm or 4 pm). उपकरण की समस्या, नज़दीकी पहचान और समय बताएं।"
+      },
+      {
+        "role": "customer",
+        "text": "Burning smell from my oven, near the park, 11 am"
+      },
+      {
+        "role": "agent",
+        "text": "I am escalating this immediately to a human specialist."
+      }
+    ],
+    "extracted": null,
+    "faq": null,
+    "decision": {
+      "code": "urgent",
+      "reason": "Possible appliance hazard. Escalate immediately and pause dispatch.",
+      "status": "hold",
+      "tech": "T3",
+      "slot": "11",
+      "human": true
+    },
+    "handoff": {
+      "id": "V06",
+      "priority": "urgent",
+      "reason": "Possible appliance hazard. Escalate immediately and pause dispatch.",
+      "contact": "review"
+    },
+    "error": null
+  },
+  {
+    "_id": "2026-12-28/V08",
+    "service_date": "2026-12-28",
+    "visit_id": "V08",
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "Do not call me again"
+      },
+      {
+        "role": "agent",
+        "text": "We will not call you again."
+      }
+    ],
+    "extracted": null,
+    "faq": null,
+    "decision": {
+      "code": "opt_out",
+      "reason": "Suppress future calls. Review the booking without calling.",
+      "status": "hold",
+      "tech": "T2",
+      "slot": "14",
+      "human": true
+    },
+    "handoff": {
+      "id": "V08",
+      "priority": "normal",
+      "reason": "Suppress future calls. Review the booking without calling.",
+      "contact": "no calls"
+    },
+    "error": null
+  },
+  {
+    "_id": "2026-12-28/V09",
+    "service_date": "2026-12-28",
+    "visit_id": "V09",
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "system",
+        "text": "No answer"
+      }
+    ],
+    "extracted": null,
+    "faq": null,
+    "decision": {
+      "code": "no_answer",
+      "reason": "No answer. Keep the booking on hold for a consent-checked retry.",
+      "status": "hold",
+      "tech": "T3",
+      "slot": "14",
+      "human": true
+    },
+    "handoff": {
+      "id": "V09",
+      "priority": "normal",
+      "reason": "No answer. Keep the booking on hold for a consent-checked retry.",
+      "contact": "review"
+    },
+    "error": null
+  },
+  {
+    "_id": "2026-12-28/V10",
+    "service_date": "2026-12-28",
+    "visit_id": "V10",
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "1"
+      },
+      {
+        "role": "agent",
+        "text": "Thank you for confirming."
+      },
+      {
+        "role": "agent",
+        "text": "Please describe the appliance problem, address landmark and preferred start (9 am, 11 am, 2 pm or 4 pm). उपकरण की समस्या, नज़दीकी पहचान और समय बताएं।"
+      },
+      {
+        "role": "customer",
+        "text": "Oven not heating, beside Rose Apartments, 4 pm"
+      },
+      {
+        "role": "agent",
+        "text": "Your visit is booked for tomorrow at 16:00."
+      }
+    ],
+    "extracted": {
+      "problem": "Oven not heating",
+      "landmark": "beside Rose Apartments",
+      "slot": "16"
+    },
+    "faq": null,
+    "decision": {
+      "code": "confirmed",
+      "reason": "The customer confirmed the original time and supplied all details.",
+      "status": "scheduled",
+      "tech": "T2",
+      "slot": "16",
+      "human": false
+    },
+    "handoff": null,
+    "error": null
+  },
+  {
+    "_id": "2026-12-28/V05",
+    "service_date": "2026-12-28",
+    "visit_id": "V05",
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "3"
+      },
+      {
+        "role": "agent",
+        "text": "Let's check another time."
+      },
+      {
+        "role": "agent",
+        "text": "Please describe the appliance problem, address landmark and preferred start (9 am, 11 am, 2 pm or 4 pm). उपकरण की समस्या, नज़दीकी पहचान और समय बताएं।"
+      },
+      {
+        "role": "customer",
+        "text": "Fridge leaking, near Metro Gate 4, 9 am"
+      },
+      {
+        "role": "agent",
+        "text": "That time is full. Our team will help find another time."
+      }
+    ],
+    "extracted": {
+      "problem": "Fridge leaking",
+      "landmark": "near Metro Gate 4",
+      "slot": "09"
+    },
+    "faq": null,
+    "decision": {
+      "code": "full",
+      "reason": "All technicians are reserved at that time. Keep the original on hold.",
+      "status": "hold",
+      "tech": "T2",
+      "slot": "11",
+      "human": true
+    },
+    "handoff": {
+      "id": "V05",
+      "priority": "normal",
+      "reason": "All technicians are reserved at that time. Keep the original on hold.",
+      "contact": "review"
+    },
+    "error": null
+  },
+  {
+    "_id": "2026-12-28/V07",
+    "service_date": "2026-12-28",
+    "visit_id": "V07",
+    "transcript": [
+      {
+        "role": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "role": "customer",
+        "text": "3"
+      },
+      {
+        "role": "agent",
+        "text": "Let's check another time."
+      },
+      {
+        "role": "agent",
+        "text": "Please describe the appliance problem, address landmark and preferred start (9 am, 11 am, 2 pm or 4 pm). उपकरण की समस्या, नज़दीकी पहचान और समय बताएं।"
+      },
+      {
+        "role": "customer",
+        "text": "Dryer is noisy, next to Central Library, 2 pm"
+      },
+      {
+        "role": "agent",
+        "text": "Your visit is booked for tomorrow at 14:00."
+      }
+    ],
+    "extracted": {
+      "problem": "Dryer is noisy",
+      "landmark": "next to Central Library",
+      "slot": "14"
+    },
+    "faq": null,
+    "decision": {
+      "code": "moved",
+      "reason": "The requested time is available. Release the previous slot.",
+      "status": "scheduled",
+      "tech": "T1",
+      "slot": "14",
+      "human": false
+    },
+    "handoff": null,
+    "error": null
+  },
+  {
+    "_id": "2026-12-28/W01",
+    "service_date": "2026-12-28",
+    "visit_id": "W01",
+    "transcript": [],
+    "extracted": {
+      "problem": "Washer leaking",
+      "landmark": "Pine Court",
+      "slot": "16"
+    },
+    "faq": null,
+    "decision": {
+      "code": "promoted",
+      "reason": "First eligible standby customer for this released time.",
+      "status": "scheduled",
+      "tech": "T1",
+      "slot": "16",
+      "human": false
+    },
+    "handoff": null,
+    "error": null
+  },
+  {
+    "_id": "2026-12-28/W02",
+    "service_date": "2026-12-28",
+    "visit_id": "W02",
+    "transcript": [],
+    "extracted": {
+      "problem": "AC not cooling",
+      "landmark": "Bus depot",
+      "slot": "11"
+    },
+    "faq": null,
+    "decision": {
+      "code": "promoted",
+      "reason": "First eligible standby customer for this released time.",
+      "status": "scheduled",
+      "tech": "T1",
+      "slot": "11",
+      "human": false
+    },
+    "handoff": null,
+    "error": null
+  },
+  {
+    "_id": "2026-12-28/W03",
+    "service_date": "2026-12-28",
+    "visit_id": "W03",
+    "transcript": [],
+    "extracted": {
+      "problem": "Fridge noisy",
+      "landmark": "Hill Road",
+      "slot": "09"
+    },
+    "faq": null,
+    "decision": {
+      "code": "waiting",
+      "reason": "No matching released slot remained at this queue position.",
+      "status": "waiting",
+      "tech": null,
+      "slot": null,
+      "human": false
+    },
+    "handoff": null,
+    "error": null
+  },
+  {
+    "_id": "2026-12-28/W04",
+    "service_date": "2026-12-28",
+    "visit_id": "W04",
+    "transcript": [],
+    "extracted": {
+      "problem": "Oven won't start",
+      "landmark": "Town Hall",
+      "slot": "11"
+    },
+    "faq": null,
+    "decision": {
+      "code": "waiting",
+      "reason": "No matching released slot remained at this queue position.",
+      "status": "waiting",
+      "tech": null,
+      "slot": null,
+      "human": false
+    },
+    "handoff": null,
+    "error": null
+  }
+]
