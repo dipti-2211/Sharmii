@@ -37,14 +37,30 @@ class FileTracer(LangChainTracer):
         super()._persist_run(run)
 
 
-def record(folder, share=False):
+def sharing_key():
+    """Read only the LangSmith key, without executing any .env contents."""
+    key = os.getenv("LANGSMITH_API_KEY", "").strip()
+    env_file = Path(__file__).resolve().parents[1] / ".env"
+    if not key and env_file.is_file():
+        for line in env_file.read_text(encoding="utf-8").splitlines():
+            name, _, value = line.partition("=")
+            if name.strip() == "LANGSMITH_API_KEY":
+                key = value.strip().strip("\"'").strip()
+                break
+    if not key:
+        raise SystemExit("Set LANGSMITH_API_KEY in the project .env file or your shell.")
+    return key
+
+
+def record(folder, share=False, *, client=None):
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
-    if share and not os.getenv("LANGSMITH_API_KEY"):
-        raise SystemExit("Set LANGSMITH_API_KEY to share the two synthetic traces.")
-    client = Client(auto_batch_tracing=False) if share else None
+    if share and client is None:
+        client = Client(api_key=sharing_key(), auto_batch_tracing=False)
     links = {}
     for label in ("success", "failure"):
+        if share:
+            print(f"Uploading the {label} example...", flush=True)
         day = load_day()
         day["visits"] = day["visits"][:2]
         day["waiting"] = []
@@ -66,6 +82,8 @@ def record(folder, share=False):
             raise RuntimeError("Unexpected trace status")
         print(label, root.id)
         if share:
+            client.flush(timeout=20)
+            print(f"Checking the hosted {label} run...", flush=True)
             for attempt in range(6):
                 try:
                     remote = client.read_run(root.id)
@@ -79,4 +97,4 @@ def record(folder, share=False):
                 raise RuntimeError("Hosted run did not finish")
             links[label] = client.share_run(root.id)
             (folder / "links.json").write_text(json.dumps(links, indent=2))
-            print(links[label])
+            print(links[label], flush=True)

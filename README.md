@@ -1,8 +1,8 @@
 # Shramii | Repair visit confirmation
 
-A text-based Voice AI simulation for ten appliance repair visits. Each call yields a transcript, a structured decision and a reason. The scheduler assigns technicians only after all replies are collected. Everything in the fixture is synthetic. No calls or messages leave the application.
+A text-based Voice AI simulation for ten appliance repair visits. Each call yields a transcript, a structured decision and a reason. The scheduler assigns technicians only after all replies are collected. Everything in the fixture is synthetic. The simulator never dials customers.
 
-[Three-minute demo](docs/demo.mp4) · [Agent flow](docs/flow.pdf) · [One-page integration design](docs/integration.pdf) · [Review guide](docs/review.md)
+[Three-minute demo](docs/demo.mp4) · [Agent flow](docs/flow.pdf) · [One-page integration design](docs/integration.pdf) · [Review guide](docs/review.md) · [Public LangSmith traces](#langsmith-traces)
 
 ## What happened in the sample run
 
@@ -98,19 +98,28 @@ Each test overrides one visit in a fresh ten-visit day. The runner verifies the 
 
 ## LangSmith traces
 
-[Successful SDK run](traces/success.json) · [Failed SDK run](traces/failure.json) · [Trace exporter](repair/traces.py)
+The **shramii-repair** project recorded one success and one intentional failure. Open either public run to inspect the graph.
 
-The included files are local exports of LangSmith run trees. The success run confirms V01 and V02. The failure run deliberately assigns both original visits to T1 at 09:00. The decision node raises a validation error before any database write. A handled human escalation is a normal business outcome.
+| Public trace | What to inspect |
+|---|---|
+| [Successful visit confirmations](https://aws.smith.langchain.com/public/6fbac6e0-71a7-40dd-8030-fa37a42deefa/r) | V01 supplies Hindi details. V02 asks about the inspection fee in English. Both visits are confirmed. |
+| [Duplicate booking rejected](https://aws.smith.langchain.com/public/0f4795e6-0a77-4f98-871e-5e753267a3a3/r) | V01 and V02 both reserve T1 at 09:00. The decision agent raises `Invalid or duplicate reservation` before the schedule can be saved. |
+
+These runs use the deterministic parser, so the dashboard shows no LLM calls. A human handoff is a valid outcome. The failure example instead demonstrates a broken scheduling constraint.
+
+[Saved links](traces/links.json) · [Offline success](traces/success.json) · [Offline failure](traces/failure.json) · [Trace exporter](repair/traces.py)
+
+To replay locally without uploading any data, run `python -m repair traces --out .run/traces`.
+
+To publish a fresh pair, set `LANGSMITH_API_KEY` in your shell or in a private `.env` file at the repository root. Use the API endpoint for your workspace. The example below targets the AWS workspace used for this submission. Anyone with a public link can view the synthetic data. The command checks both hosted statuses and saves new links separately from the submitted pair.
 
 ```sh
-python -m repair traces --out .run/traces
+LANGSMITH_ENDPOINT=https://aws.api.smith.langchain.com python -m repair traces --share --out .run/hosted
 ```
-
-For **public LangSmith links**, set `LANGSMITH_API_KEY` privately in the shell, then run `python -m repair traces --share`. This explicitly uploads and shares two new synthetic runs. It verifies the hosted statuses and writes their URLs to `traces/links.json`. The repository contains no API key. Hosted publication was unavailable in the build environment.
 
 ## Verification and boundaries
 
-- [Local test log](results/tests.txt) shows 14 passing tests and one skipped live database test. The LangChain model and LangSmith sharing transports were exercised with offline test doubles. Live Ollama inference and hosted trace publication remain unverified.
+- [Local test log](results/tests.txt) shows 14 passing tests and one skipped live database test. The unit tests use test doubles for network requests. The two public traces were generated separately on LangSmith. Live Ollama inference remains unverified.
 - [Embedded PostgreSQL replay](tests/postgres_replay.cjs) ran the actual schema, parameterized writes and schedule query on PGlite PostgreSQL 17.5. It verified all seven rows and a rejected duplicate insert with SQLSTATE 23505. To repeat in a temporary Node environment, install `@electric-sql/pglite@0.3.15` and run `node tests/postgres_replay.cjs` with the Python environment active.
 - The PostgreSQL server plus MongoDB integration test is included in [CI](.github/workflows/test.yml). It requires Docker and has not run here. The video shows a saved outbox document and the MongoDB query. It makes no claim of a live MongoDB read.
 - The simulator uses one attempt per visit, a short phrase index, and a queue for human action. It does not dial, send notifications, automatically retry calls, infer travel times or assign a human operator. The production design covers those integration boundaries.

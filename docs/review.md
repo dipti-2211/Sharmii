@@ -28,6 +28,6 @@ Show [the document](../results/sample_document.json) and [handoff query](../db/h
 
 ## Minutes 17–20 · Trace and integrate
 
-Compare the success and failure files in `traces/`. Search for `decision_agent` and `Invalid or duplicate reservation`. The failure is deliberate and reproducible. Mention which paths ran offline. Close with [the integration design](integration.pdf).
+Compare the [successful run](https://aws.smith.langchain.com/public/6fbac6e0-71a7-40dd-8030-fa37a42deefa/r) with the [deliberate failure](https://aws.smith.langchain.com/public/0f4795e6-0a77-4f98-871e-5e753267a3a3/r) in LangSmith. The local JSON files in `traces/` are offline replays. Search for `decision_agent` and `Invalid or duplicate reservation`. The failure is deliberate and reproducible. Mention which paths ran offline. Close with [the integration design](integration.pdf).
 
 Likely follow-up topics include route optimization, matching skills, and real callback ordering. The prototype assumes interchangeable technicians, exact start times and pre-approved standby preferences. A real integration should validate consent before dialing, identify each event and attempt, reject stale booking versions, and publish a confirmation only after the booking platform commits the change.
